@@ -6,7 +6,7 @@ Component "vk.hostname":\\component_secret = "secret"
 {{{cat /dev/urandom | tr -dc "a-zA-Z0-9\~\_\-\+\!\*" | fold -w64 | head -n1}}}
 
 Приступаем к установке самой компоненты.
-Для этого нам потребуется [[https://wiki.archlinux.org/index.php/Yaourt_%28%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9%29|yaourt]], который помогает брать пакеты из AUR.
+Для этого нам потребуется [[https://wiki.archlinux.org/index.php/Yaourt|yaourt]], который помогает брать пакеты из AUR.
 Производим нехитрые манипуляции командой {{{yaourt -S vk4xmpp-git}}}
 
 Теперь переносим пример конфига в действующий: {{{mv /etc/vk4xmpp_example.conf /etc/vk4xmpp.conf}}}
