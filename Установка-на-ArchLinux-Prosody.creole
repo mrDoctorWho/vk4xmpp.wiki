@@ -16,17 +16,17 @@ Component "vk.hostname":\\component_secret = "secret"
 
 Пример конфига:
 
-Host = "vk.hostname"\\
-Server = "hostname"\\
-Port = 5347\\
-TransportID = "vk.hostname"\\
-Password = "secret"\\
-DefaultStatus = 1\\
-UseLastMessageID = 1\\
-DefLang = "ru"\\
-PhotoSize = "photo_100"\\
-WhiteList = []\\
-WatcherList = []\\
-AdditionalAbout = ""\\
-ConferenceServer = ""\\
-USER_LIMIT = 0\\
+{{{Host = "vk.hostname"}}}\\
+{{{Server = "hostname"}}}\\
+{{{Port = 5347}}}\\
+{{{TransportID = "vk.hostname"}}}\\
+{{{Password = "secret"}}}\\
+{{{DefaultStatus = 1}}}\\
+{{{UseLastMessageID = 1}}}\\
+{{{DefLang = "ru"}}}\\
+{{{PhotoSize = "photo_100"}}}\\
+{{{WhiteList = []}}}\\
+{{{WatcherList = []}}}\\
+{{{AdditionalAbout = ""}}}\\
+{{{ConferenceServer = ""}}}\\
+{{{USER_LIMIT = 0}}}\\
