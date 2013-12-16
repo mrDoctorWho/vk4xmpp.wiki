@@ -1,7 +1,9 @@
 Предполагается, что Prosody уже настроен и работает, порт для транспортов — стандартный 5347. Добавляем в его конфиг (например, /etc/prosody/prosody.cfg.lua) следующие строки:
 
-{{{Component "vk.hostname":}}}\\
-{{{component_secret = "secret"}}}
+```
+Component "vk.hostname":
+component_secret = "secret"
+```
 
 Вместо hostname укажите доменное имя, с которым работает Prosody, а на месте secret укажите набор символов, который нам пригодится далее, сгенерировать его можно прямо из командной строки, например:\\
 {{{cat /dev/urandom | tr -dc "a-zA-Z0-9\~\_\-\+\!\*" | fold -w64 | head -n1}}}
@@ -14,22 +16,22 @@
 Для настройки транспорта открываем файл конфигурации любым текстовым редактором, например, nano: {{{nano /etc/vk4xmpp.conf}}}
 
 Меняем параметры согласно комментариям. Пример файла конфигурации:
-
-{{{Host = "vk.hostname"}}}\\
-{{{Server = "hostname"}}}\\
-{{{Port = 5347}}}\\
-{{{TransportID = "vk.hostname"}}}\\
-{{{Password = "secret"}}}\\
-{{{DefaultStatus = 1}}}\\
-{{{UseLastMessageID = 1}}}\\
-{{{DefLang = "ru"}}}\\
-{{{PhotoSize = "photo_100"}}}\\
-{{{WhiteList = []}}}\\
-{{{WatcherList = []}}}\\
-{{{AdditionalAbout = ""}}}\\
-{{{ConferenceServer = ""}}}\\
-{{{USER_LIMIT = 0}}}\\
-
+```
+Host = "vk.hostname"
+Server = "hostname"
+Port = 5347
+TransportID = "vk.hostname"
+Password = "secret"
+DefaultStatus = 1}
+UseLastMessageID = 1
+DefLang = "ru"
+PhotoSize = "photo_100"
+WhiteList = []
+WatcherList = []
+AdditionalAbout = ""
+ConferenceServer = ""
+USER_LIMIT = 0
+```
 Обновим доступные сервисы для глобального системного демона systemd и попросим систему запускать транспорт во время загрузки:\\
 {{{systemctl daemon-reload; systemctl enable vk4xmpp}}}
 
