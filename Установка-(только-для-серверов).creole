@@ -20,15 +20,18 @@
 
 Затем, если ваш jabber-сервер — ejabberd, открываем его файл конфигурации. Для Debian-based дистрибутивов, это **/etc/ejabberd/ejabberd.cfg**. 
 Находим раздел **LISTENING PORTS** и добавляем строки:
-{{{ {5556, ejabberd_service, [ }}}
-{{{ {ip, {127, 0, 0, 1}},}}}
 
-{{{         {access, all},}}}
+```erlang
+ {5556, ejabberd_service, [ 
+ {ip, {127, 0, 0, 1}},
 
-{{{         {shaper_rule, fast},}}}
+         {access, all},
 
-{{{         {host, "example.com", [{password, "secret"}]}}}}
+         {shaper_rule, fast},
 
-{{{         ]}, }}}
+         {host, "example.com", [{password, "secret"}]}
+
+         ]}, 
+```
 
 Предварительно заменив** example.com** на адрес своего сервера и** secret** на пароль для подключения транспорта, который вы указали в файле конфигурации. Также, если вы используете mrim-транспорт, то следует заменить порт транспорта vk4xmpp.
