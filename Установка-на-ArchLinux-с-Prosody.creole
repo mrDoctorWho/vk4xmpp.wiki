@@ -12,8 +12,7 @@ component_secret = "secret"
 Для этого потребуется yaourt, который поможет нам скачать пакет из AUR.
 Производим нехитрые манипуляции командой {{{yaourt -S vk4xmpp-git}}}
 
-Переименовываем конфиг: {{{mv /etc/vk4xmpp_example.conf /etc/vk4xmpp.conf}}}
-Для настройки транспорта открываем файл конфигурации любым текстовым редактором, например, nano: {{{nano /etc/vk4xmpp.conf}}}
+Переименовываем конфиг {{{mv /etc/vk4xmpp_example.conf /etc/vk4xmpp.conf}}} и теперь для настройки транспорта открываем файл конфигурации любым текстовым редактором, например, nano: {{{nano /etc/vk4xmpp.conf}}}
 
 Меняем параметры согласно комментариям. Пример файла конфигурации:
 ```
@@ -22,7 +21,7 @@ Server = "hostname"
 Port = 5347
 TransportID = "vk.hostname"
 Password = "secret"
-DefaultStatus = 1}
+DefaultStatus = 1
 UseLastMessageID = 1
 DefLang = "ru"
 PhotoSize = "photo_100"
@@ -40,3 +39,5 @@ USER_LIMIT = 0
 {{{systemctl start vk4xmpp}}}
 
 На этом всё. Не забудьте сообщить разработчикам о создании нового транспорта — это нужно для сбора статистики.
+
+З.Ы.: Доверяйте, но будьте внимательны!
